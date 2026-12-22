@@ -1,0 +1,201 @@
+@font-face {
+    font-family: 'Fraunces';
+    src: url(./assets/fonts/Fraunces_72pt_Soft-Regular.ttf) format('truetype');
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+    
+}
+
+@font-face {
+    font-family: 'Berkahi-Blackletter';
+    src: url(./assets/fonts/Berkahi-Blackletter-3.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: "imagic";
+    src: url(./assets/fonts/iconfont.ttf) format('truetype');
+}
+
+
+* {
+    font-family: 'Fraunces';
+}
+
+.layout-menuitem-text {
+    font-family: 'Fraunces';
+}
+
+h2 {
+    font-family: 'Berkahi-Blackletter'!important;
+}
+
+@import "app/layout/styles/layout/layout.scss";
+@import "app/layout/styles/theme/themes/vela/bitaxe/theme.scss";
+
+@import "../node_modules/primeicons/primeicons.css";
+@import "../node_modules/primeng/resources/primeng.min.css";
+
+@import "../node_modules/primeflex/primeflex.min.css";
+
+@import "./assets/fonts/iconfont.css";
+/* You can add global styles to this file, and also import other style files */
+p-chart>div {
+    position: relative;
+    min-height: 290px;
+}
+
+.card {
+    &.chart {
+        padding: 10px;
+    }
+}
+
+/* PrimeNG Component Theme Overrides */
+.p-slider {
+    .p-slider-range {
+        background: #15AF8B;
+    }
+    .p-slider-handle {
+        background: #15AF8B;
+        border: 2px solid #15AF8B;
+    }
+}
+
+.p-checkbox {
+    .p-checkbox-box {
+        &.p-highlight {
+            border-color: #15AF8B;
+            background: #15AF8B;
+
+            &:hover {
+                opacity: 0.85;
+            }
+        }
+    }
+}
+
+.p-button {
+    background: #15AF8B;
+    border: 1px solid #15AF8B;
+    border-radius: 8px;
+    font-size: 18px;
+    padding: 12px 36px;
+
+    &:enabled:hover {
+        opacity: 0.85;
+    }
+
+    &:focus {
+        box-shadow: var(--button-focus-shadow);
+    }
+}
+
+.p-button.p-button-text.color-dot {
+    &:enabled:hover {
+        background: var(--button-bg);
+    }
+    &:focus {
+        box-shadow: none;
+    }
+    &:enabled:focus {
+        box-shadow: none;
+    }
+}
+
+// Remove focus ring from theme color buttons
+button.color-dot {
+    &:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+}
+
+.p-togglebutton {
+    &.p-highlight {
+        background: var(--togglebutton-bg);
+        border-color: var(--togglebutton-bg);
+
+        &:hover {
+            background: var(--togglebutton-hover-bg);
+            border-color: var(--togglebutton-hover-bg);
+        }
+    }
+}
+
+.p-inputtext {
+    background: #232429 !important;
+    transition: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-size: 18px;
+    padding: 1rem 0.5rem;
+
+    &:enabled:hover,
+    &:enabled:focus {
+        border-color: #15AF8B !important;
+    }
+}
+
+/* Progress Bar Theme Override */
+.p-progressbar {
+    background: var(--progressbar-bg);
+
+    .p-progressbar-value {
+        background: var(--progressbar-value-bg);
+    }
+}
+
+/* Dropdown Theme*/
+.p-dropdown {
+    background: transparent !important;
+    transition: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    &:hover,
+    &:focus,
+    &.p-dropdown-open {
+        border-color: #15AF8B !important;
+    }
+
+    .p-dropdown-panel {
+        background: var(--surface-overlay) !important;
+
+        .p-dropdown-items {
+            .p-dropdown-item {
+                &:hover {
+                    background: #15AF8B !important;
+                    color: var(--highlight-text-color) !important;
+                }
+
+                &.p-highlight {
+                    background: #15AF8B !important;
+                    color: var(--highlight-text-color) !important;
+                }
+            }
+        }
+    }
+}
+
+.page-title-box {
+    width: 100%;
+    padding-bottom: 0.6rem;
+    .page-title {
+        font-size: 52px;
+        font-weight: bold;
+        background: linear-gradient(0deg, #E7D7A5, #FFFFFF);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+.text-primary {
+    color: #15AF8B !important;
+}
+
+label {
+    font-size: 18px;
+}

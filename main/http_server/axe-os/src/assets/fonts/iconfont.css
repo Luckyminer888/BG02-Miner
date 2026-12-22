@@ -1,0 +1,120 @@
+.imagic {
+  font-family: "imagic" !important;
+  font-size: 18px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-nengxiao:before {
+  content: "\e61d";
+}
+
+.icon-pool:before {
+  content: "\e659";
+}
+
+.icon-boardTemp:before {
+  content: "\e683";
+}
+
+.icon-chip:before {
+  content: "\e8a7";
+}
+
+.icon-Waveform:before {
+  content: "\e69c";
+}
+
+.icon-X:before {
+  content: "\e69d";
+}
+
+.icon-Thermometer:before {
+  content: "\e69e";
+}
+
+.icon-Notepad:before {
+  content: "\e69f";
+}
+
+.icon-ShieldCheck:before {
+  content: "\e6a0";
+}
+
+.icon-MagnifyingGlass:before {
+  content: "\e6a1";
+}
+
+.icon-Plus:before {
+  content: "\e6a2";
+}
+
+.icon-CellTower:before {
+  content: "\e6a3";
+}
+
+.icon-GitFork:before {
+  content: "\e6a4";
+}
+
+.icon-Clock:before {
+  content: "\e6a5";
+}
+
+.icon-DownloadSimple:before {
+  content: "\e6a6";
+}
+
+.icon-ThermometerHot:before {
+  content: "\e69a";
+}
+
+.icon-GearSix:before {
+  content: "\e69b";
+}
+
+.icon-WarningCircle:before {
+  content: "\e691";
+}
+
+.icon-Target:before {
+  content: "\e692";
+}
+
+.icon-Lightning:before {
+  content: "\e690";
+}
+
+.icon-SquaresFour:before {
+  content: "\e693";
+}
+
+.icon-PlugCharging:before {
+  content: "\e694";
+}
+
+.icon-Crosshair:before {
+  content: "\e68f";
+}
+
+.icon-Network:before {
+  content: "\e695";
+}
+
+.icon-Fan:before {
+  content: "\e696";
+}
+
+.icon-CaretDown:before {
+  content: "\e697";
+}
+
+.icon-CarBattery:before {
+  content: "\e698";
+}
+
+.icon-ArrowsClockwise:before {
+  content: "\e699";
+}
+

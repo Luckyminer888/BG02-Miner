@@ -1,0 +1,243 @@
+<ng-template #loading>
+    <h4>Loading...</h4>
+</ng-template>
+<ng-container *ngIf="info$ | async as info; else loading">
+    <div class="page-title-box">
+        <h2 class="page-title">Dashboard</h2>
+    </div>
+    <!-- Temp warning alert -->
+    <p-message *ngIf="info.overheat_mode" severity="error" styleClass="w-full mb-4 py-4 border-round-xl"
+        text="Magic has overheated - See settings">
+    </p-message>
+
+    <p-message *ngIf="!info.frequency || info.frequency < 400" severity="warn" styleClass="w-full mb-4 py-4 border-round-xl"
+        text="Magic frequency is set low - See settings">
+    </p-message>
+
+    <!-- <p-message *ngIf="info.power_fault" severity="error" styleClass="w-full mb-4 py-4 border-round-xl"
+        text="{{info.power_fault}} Check your Power Supply.">
+    </p-message> -->
+
+    <p-message *ngIf="info.isUsingFallbackStratum" severity="warn" styleClass="w-full mb-4 py-4 border-round-xl"
+        text="Using fallback pool - Share stats reset. Check Pool Settings and or / reboot Magic">
+    </p-message>
+
+    <div class="grid" *ngIf="info$ | async as info; else loading">
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-chip"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Hash Rate</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">
+                            <span>
+                                {{info.hashRate * 1000000000 | hashSuffix}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-nengxiao"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Avg Hash Rate</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">
+                            <span>
+                                {{info.avgHashRate * 1000000000 | hashSuffix}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-Network"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Shares</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.sharesAccepted | number: '1.0-0'}}
+                        </div>
+                    </div>
+                </div>                   
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-Lightning"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Power</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">
+                            <span>
+                                {{info.power}} <small>W</small>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-12 xl:col-9">
+            <div class="card">
+                <p-chart [data]="chartData" [options]="chartOptions"></p-chart>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-12 xl:col-3">
+            <div class="card mb-3 i-card-wrap">
+                <div class="flex i-card-inner">
+                    <div class="imagic-bg imagic-bg2">
+                        <span class="imagic icon-nengxiao"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Efficiency</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.power / (info.hashRate/1000) | number: '1.2-2'}} <small>J/TH</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 i-card-wrap">
+                <div class="flex i-card-inner">
+                    <div class="imagic-bg imagic-bg2">
+                        <span class="imagic icon-Thermometer"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">ASIC Temp</span>
+                        
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.chipTemp | number: '1.2-2'}} <small>&deg;C</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card i-card-wrap">
+                <div class="flex i-card-inner">
+                    <div class="imagic-bg imagic-bg2">
+                        <span class="imagic icon-ThermometerHot"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1" title="Voltage Regulator Temperature">VR Temp</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.vrTemp}} <small>&deg;C</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-Fan"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Fan Speed</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.fanrpm}} <small>RPM</small></div>
+                    </div>
+                </div>                   
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-Waveform"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">ASIC Freq.</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.frequency}} <small>MHz</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-PlugCharging"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">Input Voltage</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.voltage}} <small>V</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 md:col-6 xl:col-3">
+            <div class="card mb-0">
+                <div class="flex">
+                    <div class="imagic-bg">
+                        <span class="imagic icon-CarBattery"></span>
+                    </div>
+                    <div>
+                        <span class="block text-500 font-medium text-xl mb-1">ASIC Voltage</span>
+                        <div class="text-900 font-medium text-3xl flex align-items-center gap-2">{{info.coreVoltageActual}} <small>V</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 lg:col-6">
+            <div class="card" *ngIf="info$ | async as info; else loading">
+                <h5>Pool Information ({{ activePoolLabel }})</h5>
+                <table>
+                    <tr>
+                        <td>URL:</td>
+                        <td style="word-break: break-all;">
+                            <a [href]="quickLink$ | async" target="_blank" style="text-decoration: underline;">
+                            {{ activePoolURL }}
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Port:</td>
+                        <td>{{ activePoolPort }}</td>
+                    </tr>
+                    <tr>
+                        <td>User:</td>
+                        <td>{{ activePoolUser }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-12 lg:col-6">
+            <div class="card" *ngIf="info$ | async as info; else loading">
+                <h5>Overview</h5>
+                <table *ngIf="info$ | async as info">
+                    <tr>
+                        <td>Model:</td>
+                        <td>{{info.minerModel}}</td>
+                    </tr>
+                    <tr>
+                    <td>Uptime:</td>
+                        <td>{{info.uptimeSeconds | dateAgo}}</td>
+                    </tr>
+                    <tr>
+                        <td>Network Status:</td>
+                        <td>{{info.wifiStatus}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</ng-container>

@@ -1,0 +1,64 @@
+import { eASICModel } from './enum/eASICModel';
+
+interface ISharesRejectedStat {
+    message: string;
+    count: number;
+}
+
+export interface ISystemInfo {
+
+    flipscreen: number;
+    invertscreen: number;
+    displayTimeout: number;
+    power: number,
+    voltage: number,
+    current: number,
+    temp: number,
+    vrTemp: number,
+    chipTemp: number,
+    maxPower: number,
+    nominalVoltage: number,
+    hashRate: number,
+    avgHashRate: number,
+    bestDiff: string,
+    bestSessionDiff: string,
+    freeHeap: number,
+    coreVoltage: number,
+    hostname: string,
+    macAddr: string,
+    ssid: string,
+    wifiStatus: string,
+    apEnabled: number,
+    sharesAccepted: number,
+    sharesRejected: number,
+    sharesRejectedReasons: ISharesRejectedStat[];
+    uptimeSeconds: number,
+    asicCount: number,
+    smallCoreCount: number,
+    ASICModel: eASICModel,
+    minerModel: string,
+    stratumURL: string,
+    stratumPort: number,
+    fallbackStratumURL: string,
+    fallbackStratumPort: number,
+    isUsingFallbackStratum: boolean,
+    stratumUser: string,
+    fallbackStratumUser: string,
+    frequency: number,
+    version: string,
+    idfVersion: string,
+    boardVersion: string,
+    allowUpdate: number,
+    autofanspeed: number,
+    fanspeed: number,
+    temptarget: number,
+    fanrpm: number,
+    coreVoltageActual: number,
+
+    boardtemp1?: number,
+    boardtemp2?: number,
+    overheat_mode: number,
+    fetchPrice: number,
+    power_fault?: string
+    overclockEnabled?: number
+}

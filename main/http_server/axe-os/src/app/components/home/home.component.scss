@@ -1,0 +1,44 @@
+.danger {
+  color: red;
+  font-weight: bold;
+}
+
+.card {
+  padding: 24px 18px;
+}
+
+.imagic-bg {
+  width: 52px;
+  height: 52px;
+  background: #383d47;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 16px;
+  .imagic {
+    font-size: 32px;
+    color: #15af8b;
+  }
+}
+
+.imagic-bg2 {
+  background: linear-gradient(131.98deg, #15af8b 4.74%, #15aaaf 100%);
+  .imagic {
+    color: #fff;
+  }
+}
+
+// .i-card-wrap {
+//   .i-card-inner {
+//     display: inherit !important;
+//   }
+// }
+
+@media (max-width: 991px) {
+  .i-card-wrap {
+    .i-card-inner {
+      display: flex !important;
+    }
+  }
+}

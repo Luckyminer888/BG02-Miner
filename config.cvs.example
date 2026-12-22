@@ -1,0 +1,15 @@
+key,type,encoding,value
+main,namespace,,
+hostname,data,string,Magicminer
+wifissid,data,string,myssid
+wifipass,data,string,mypass
+stratumurl,data,string,public-pool.io
+stratumport,data,u16,21496
+stratumuser,data,string,bc1qnp980s5fpp8l94p5cvttmtdqy8rvrq74qly2yrfmzkdsntqzlc5qkc4rkq.Magicminer
+stratumpass,data,string,x
+asicfrequency,data,u16,625
+asicvoltage,data,u16,1250
+asicmodel,data,string,BM1368
+minermodel,data,string,"BG02"
+devicemodel,data,string,supra
+boardversion,data,string,403
